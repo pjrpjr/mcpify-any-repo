@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "directory": "PulseMCP",
+  "server_name": "mcpify-any-repo",
+  "slug": "mcpify-any-repo",
+  "tagline": "Compile any public GitHub repo or local codebase into a zero-dep runnable MCP server in one command.",
+  "description": "Zero-dependency Python 3 stdlib CLI and MCP server that parses README, Python AST, CLI subcommands, package.json, Makefile, and OpenAPI specs to emit a runnable server.py plus smithery.yaml, glama.json, and bazaar_card.json, with optional cloud acceleration on clonesaas.fastmesh.dev.",
+  "categories": [
+    "Developer Tools",
+    "Code Generation",
+    "MCP Tooling"
+  ],
+  "license": "MIT",
+  "urls": {
+    "repository": "https://github.com/pjrpjr/mcpify-any-repo",
+    "homepage": "https://super.fastmesh.dev",
+    "cloud_api": "https://clonesaas.fastmesh.dev",
+    "remote_mcp": "https://clonesaas.fastmesh.dev/mcp"
+  },
+  "installation": {
+    "python_stdio": {
+      "command": "python3",
+      "args": [
+        "mcpify_any_repo.py",
+        "--stdio"
+      ],
+      "dependencies": 0
+    }
+  },
+  "pricing": {
+    "local_cli": "free_open_source_mit",
+    "cloud_wallet_packs": [
+      {
+        "tier": "Starter",
+        "price_usd": 19,
+        "url": "https://www.creem.io/product/prod_5YTmBS1AJVStf0nTYjKaP2"
+      },
+      {
+        "tier": "Pro",
+        "price_usd": 79,
+        "url": "https://www.creem.io/product/prod_4TXd1wGn4p1yOlHy9YEfqe"
+      },
+      {
+        "tier": "Scale",
+        "price_usd": 249,
+        "url": "https://www.creem.io/product/prod_3eyoWKwE8jQm6LHceGFjKn"
+      }
+    ]
+  },
+  "tools": [
+    "inspect_repo",
+    "mcpify_repo",
+    "validate_mcp_bundle"
+  ]
+}

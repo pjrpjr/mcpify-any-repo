@@ -1,0 +1,53 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "schema_version": "1.0.0",
+  "name": "mcpify-any-repo",
+  "displayName": "mcpify-any-repo",
+  "description": "Zero-dependency Python 3 stdlib CLI & MCP server that compiles any public GitHub repository or local codebase into a runnable MCP server (server.py), smithery.yaml, glama.json, and bazaar_card.json.",
+  "homepage": "https://github.com/pjrpjr/mcpify-any-repo",
+  "repository": "https://github.com/pjrpjr/mcpify-any-repo",
+  "documentationUrl": "https://super.fastmesh.dev",
+  "remoteMcpUrl": "https://clonesaas.fastmesh.dev/mcp",
+  "license": "MIT",
+  "transport": [
+    "stdio",
+    "streamable-http"
+  ],
+  "runtime": "python3-stdlib",
+  "dependencies": 0,
+  "startCommand": {
+    "command": "python3",
+    "args": [
+      "mcpify_any_repo.py",
+      "--stdio"
+    ]
+  },
+  "environmentVariables": [
+    {
+      "name": "FASTMESH_API_KEY",
+      "required": false,
+      "secret": true,
+      "description": "Optional prepaid FastMesh key for live cloud acceleration via https://clonesaas.fastmesh.dev."
+    },
+    {
+      "name": "GITHUB_TOKEN",
+      "required": false,
+      "secret": true,
+      "description": "Optional GitHub token to increase public API rate limits."
+    }
+  ],
+  "tools": [
+    {
+      "name": "inspect_repo",
+      "description": "Inspect a local directory or public GitHub repository URL and return discovered CLI, OpenAPI, and function signals."
+    },
+    {
+      "name": "mcpify_repo",
+      "description": "Compile any repo into runnable server.py + smithery.yaml + glama.json + bazaar_card.json."
+    },
+    {
+      "name": "validate_mcp_bundle",
+      "description": "Validate syntax and manifest structure of a compiled MCP package."
+    }
+  ]
+}

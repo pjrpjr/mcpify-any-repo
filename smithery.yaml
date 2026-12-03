@@ -1,0 +1,42 @@
+schemaVersion: "1.0.0"
+name: mcpify-any-repo
+displayName: "mcpify-any-repo — Any GitHub Repo to Runnable MCP Server"
+description: "Zero-dependency Python 3 stdlib CLI and MCP server that inspects any public GitHub repo or local codebase (README, CLI, Python AST, OpenAPI) and compiles a runnable server.py + smithery.yaml + glama.json + bazaar_card.json."
+homepage: "https://github.com/pjrpjr/mcpify-any-repo"
+repository: "https://github.com/pjrpjr/mcpify-any-repo"
+documentation: "https://super.fastmesh.dev"
+license: "MIT"
+remote:
+  transport: streamable-http
+  url: "https://clonesaas.fastmesh.dev/mcp"
+startCommand:
+  type: stdio
+  command: python3
+  args:
+    - "mcpify_any_repo.py"
+    - "--stdio"
+  configSchema:
+    type: object
+    properties:
+      fastmeshApiKey:
+        type: string
+        title: "FastMesh Prepaid API Key (Optional)"
+        description: "Optional Creem prepaid bearer key for cloud acceleration on https://clonesaas.fastmesh.dev."
+        secret: true
+        default: ""
+      githubToken:
+        type: string
+        title: "GitHub Token (Optional)"
+        description: "Optional token to raise public GitHub REST rate limits."
+        secret: true
+        default: ""
+  env:
+    FASTMESH_API_KEY: "${config.fastmeshApiKey}"
+    GITHUB_TOKEN: "${config.githubToken}"
+tools:
+  - name: inspect_repo
+    description: "Inspect any GitHub repo or local path and return discovered CLI commands, OpenAPI endpoints, and MCP tool specs."
+  - name: mcpify_repo
+    description: "Compile a GitHub repo or local path into a runnable zero-dep server.py + smithery.yaml + glama.json + bazaar_card.json."
+  - name: validate_mcp_bundle
+    description: "Validate generated server.py syntax and registry manifest JSON/YAML."
